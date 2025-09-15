@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js</title>
+</head>
+<body>
+    <h1>Activity</h1>
+    <p>.</p>
+</body>
+</html>
+
+<script>
+function StartTrip(){
+    console.log("Trip Planning Started");
+}
+
+function calculateMiles(){
+    let day1 = 120;
+    let day2 = 180;
+    let totalMiles = day1 + day2;
+    console.log(`Total miles planned: ${totalMiles}`);
+}
+
+StartTrip();
+calculateMiles();
+
+function bookFlight(destination = "Unknown destination", day = 1){
+    console.log(`Booked Flight to ${destination} for ${day} day(s)`);
+}
+bookFlight("New York", 1);
+bookFlight("Los Angeles", 2);
+bookFlight("Chicago", 3);
+bookFlight();
+
+function hotelCost(nights){
+    return nights * 100;
+}
+
+const totalHotelCost = hotelCost(3);
+console.log(totalHotelCost);
+
+function isBudgetExceeded(cost, budget){
+    if(cost > budget){
+        return true;
+    } else {
+        return false;
+    }
+}
+console.log(`Budget exceeded: ${isBudgetExceeded(1200, 1000)}`);
+console.log(`Budget exceeded: ${isBudgetExceeded(800, 1500)}`);
+
+function multipyExpenses(expenses, days){
+    return expenses * days;
+}
+
+function TripTotal(expenses, days){
+    const total = multipyExpenses(expenses, days);
+    const serviceFee = total * 0.10;
+    const finalCost = total + serviceFee;
+    console.log(`Total trip cost: $${finalCost}`);
+    return finalCost;
+}
+
+TripTotal(200, 5);
+
+let planner = "Travel Planner";
+
+function printPlanner(){
+    console.log(planner);
+    let triptype = "adventure"
+    console.log(triptype); 
+}//global scope and local scope are different in what i see global can be accessed anywhere but local can only be accessed within the function it is defined in.
+printPlanner();
+// triptype();// this will give an error because triptype is not defined in the global scope its within the function printPlanner.
+
+console.log(destination); 
+var destination = "Paris";
+console.log(destination); 
+
+
+</script>
